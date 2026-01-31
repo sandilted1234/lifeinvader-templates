@@ -1,0 +1,1000 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Grand RP Ads Templates</title>
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --panel:#101826;
+      --panel2:#0f1624;
+      --text:#e6edf6;
+      --muted:#a9b4c3;
+      --border:#22324a;
+      --accent:#4aa3ff;
+      --good:#48d08a;
+      --warn:#ffcc66;
+      --bad:#ff6b6b;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      background: radial-gradient(1200px 700px at 20% 0%, #12243d 0%, var(--bg) 45%, #070a0f 100%);
+      color:var(--text);
+    }
+    a{color:var(--accent)}
+    .app{
+      display:grid;
+      grid-template-columns: 300px 1fr;
+      min-height:100vh;
+    }
+    .sidebar{
+      border-right:1px solid var(--border);
+      background: linear-gradient(180deg, rgba(16,24,38,.9), rgba(10,14,20,.85));
+      padding:18px;
+      position:sticky;
+      top:0;
+      height:100vh;
+      overflow:auto;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      padding:10px 10px 14px 10px;
+      border-bottom:1px solid var(--border);
+      margin-bottom:14px;
+    }
+    .logo{
+      width:38px;height:38px;
+      border-radius:12px;
+      background: linear-gradient(135deg, rgba(74,163,255,.85), rgba(72,208,138,.65));
+      box-shadow: var(--shadow);
+    }
+    .brand h1{
+      font-size:14px;
+      margin:0;
+      letter-spacing:.2px;
+      line-height:1.15;
+    }
+    .brand p{
+      margin:2px 0 0 0;
+      color:var(--muted);
+      font-size:12px;
+    }
+
+    .control{
+      margin:10px 0;
+      padding:12px;
+      background: rgba(16,24,38,.7);
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .control label{
+      display:block;
+      font-size:12px;
+      color:var(--muted);
+      margin-bottom:6px;
+    }
+    input[type="text"], select{
+      width:100%;
+      padding:10px 11px;
+      border-radius:12px;
+      border:1px solid var(--border);
+      background: rgba(9,12,18,.8);
+      color:var(--text);
+      outline:none;
+    }
+    input[type="text"]:focus, select:focus{
+      border-color: rgba(74,163,255,.7);
+      box-shadow: 0 0 0 3px rgba(74,163,255,.15);
+    }
+
+    .chips{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    .chip{
+      font-size:12px;
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background: rgba(9,12,18,.65);
+      color:var(--text);
+      cursor:pointer;
+      user-select:none;
+    }
+    .chip[aria-pressed="true"]{
+      border-color: rgba(74,163,255,.8);
+      box-shadow: 0 0 0 3px rgba(74,163,255,.12);
+    }
+
+    .catlist{
+      margin-top:10px;
+      display:grid;
+      gap:8px;
+    }
+    .catbtn{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background: rgba(9,12,18,.55);
+      cursor:pointer;
+    }
+    .catbtn[aria-current="true"]{
+      border-color: rgba(74,163,255,.8);
+      background: rgba(74,163,255,.10);
+    }
+    .catbtn span{
+      font-size:13px;
+    }
+    .badge{
+      font-size:12px;
+      padding:4px 8px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      color:var(--muted);
+      background: rgba(16,24,38,.5);
+    }
+
+    .main{
+      padding:18px;
+      overflow:auto;
+    }
+
+    .topbar{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:14px;
+    }
+
+    .stats{
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap:12px;
+    }
+    @media (max-width: 980px){
+      .app{grid-template-columns: 1fr;}
+      .sidebar{position:relative;height:auto;}
+      .grid{grid-template-columns: 1fr;}
+    }
+
+    .card{
+      background: linear-gradient(180deg, rgba(16,24,38,.82), rgba(10,14,20,.72));
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      padding:14px;
+      box-shadow: var(--shadow);
+    }
+
+    .meta{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      align-items:center;
+      margin-bottom:10px;
+    }
+    .pill{
+      font-size:12px;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background: rgba(9,12,18,.6);
+      color:var(--muted);
+    }
+    .pill.kind-service{color: var(--accent); border-color: rgba(74,163,255,.35)}
+    .pill.kind-discount{color: var(--good); border-color: rgba(72,208,138,.35)}
+    .pill.kind-work{color: var(--warn); border-color: rgba(255,204,102,.35)}
+
+    .title{
+      font-size:14px;
+      margin:0 0 8px 0;
+      letter-spacing:.15px;
+    }
+
+    .text{
+      margin:0;
+      color:var(--text);
+      font-size:13px;
+      line-height:1.35;
+      white-space:pre-wrap;
+    }
+
+    .actions{
+      display:flex;
+      gap:8px;
+      margin-top:12px;
+    }
+    button{
+      border:1px solid var(--border);
+      background: rgba(9,12,18,.7);
+      color:var(--text);
+      padding:9px 10px;
+      border-radius:12px;
+      cursor:pointer;
+      font-size:12px;
+    }
+    button.primary{
+      border-color: rgba(74,163,255,.45);
+      background: rgba(74,163,255,.12);
+    }
+    button:active{transform: translateY(1px)}
+
+    .note{
+      margin-top:12px;
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.35;
+      border-top:1px dashed rgba(34,50,74,.8);
+      padding-top:12px;
+    }
+
+    .toast{
+      position:fixed;
+      right:14px;
+      bottom:14px;
+      background: rgba(16,24,38,.92);
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:10px 12px;
+      color:var(--text);
+      font-size:13px;
+      box-shadow: var(--shadow);
+      opacity:0;
+      transform: translateY(10px);
+      pointer-events:none;
+      transition: opacity .15s ease, transform .15s ease;
+    }
+    .toast.show{opacity:1; transform: translateY(0)}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1 id="siteTitle">Grand RP Ads Templates</h1>
+          <p>Static site, copy-ready templates</p>
+        </div>
+      </div>
+
+      <div class="control">
+        <label for="search">Search</label>
+        <input id="search" type="text" placeholder="Search text, location, phone, business" autocomplete="off" />
+      </div>
+
+      <div class="control">
+        <label>Type</label>
+        <div class="chips" id="kindChips"></div>
+      </div>
+
+      <div class="control">
+        <label for="bizSelect">Business</label>
+        <select id="bizSelect"></select>
+      </div>
+
+      <div class="control">
+        <label>Category</label>
+        <div class="catlist" id="catList"></div>
+      </div>
+
+      <div class="note">
+        How to add more templates
+        <br />
+        Open this file. Find DATA below. Add more entries using the same format.
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div class="stats" id="stats"></div>
+        <div class="actions">
+          <button id="copyAll" class="primary">Copy visible</button>
+          <button id="reset">Reset</button>
+        </div>
+      </div>
+
+      <div class="grid" id="grid"></div>
+
+      <div class="note">
+        Tip
+        <br />
+        Use Copy visible to paste into your ads system fast.
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast">Copied</div>
+
+  <script>
+    // =========================
+    // DATA
+    // Add more objects here.
+    // =========================
+    const DATA = [
+      // GAS STATION
+      {
+        category: "Gas Station",
+        business: "Gas Station №4",
+        gps: "№4 on GPS",
+        area: "near Arena",
+        template: "Template 1",
+        kind: "Service",
+        text: "Gas Station №4 (№4 on GPS) near Arena offers fuel at $5 per litre for next 3 hours. Refuel your car now!"
+      },
+      {
+        category: "Gas Station",
+        business: "Gas Station №4",
+        gps: "№4 on GPS",
+        area: "near Arena",
+        template: "Template 2",
+        kind: "Service",
+        text: "Need premium fuel for your car? Visit Gas Station №4 (№4 on GPS) near Arena. Always stocked on premium fuel and offers regular fuel at $9 per litre."
+      },
+      {
+        category: "Gas Station",
+        business: "Gas Station №4",
+        gps: "№4 on GPS",
+        area: "near Arena",
+        template: "Template 3",
+        kind: "Service",
+        text: "Looking for best quality fuel for your car in low price? Visit Gas Station №4 (№4 on GPS) near Arena, offering fuel at $7 per litre all day long."
+      },
+      {
+        category: "Gas Station",
+        business: "Gas Station №4",
+        gps: "№4 on GPS",
+        area: "near Arena",
+        template: "Template 4",
+        kind: "Service",
+        text: "Why are you paying $20 per litre for regular fuel when you can have it for only $8 per litre? Visit now to Gas Station №4 (№4 on GPS) near Arena!"
+      },
+      {
+        category: "Gas Station",
+        business: "Gas Station №4",
+        gps: "№4 on GPS",
+        area: "near Arena",
+        template: "Template 5",
+        kind: "Discount",
+        text: "Visit Epic Mercy Gas Station today (№4 on GPS)! Do NOT miss out on 25% discounts on all products today and share it with your loved ones."
+      },
+
+      // HAIR SALON
+      {
+        category: "Hair Salon",
+        business: "Hair Salon №2",
+        gps: "Paleto Bay",
+        area: "",
+        template: "Template 1",
+        kind: "Service",
+        text: "In need of a hair transformation? Hair Salon №2 in Paleto Bay is always fully stocked and ready to help!"
+      },
+      {
+        category: "Hair Salon",
+        business: "Hair Salon №2",
+        gps: "Paleto Bay",
+        area: "",
+        template: "Template 2",
+        kind: "Discount",
+        text: "Hair Salon №2 in Paleto Bay is now operating at 50% all day long on haircuts and face paints!"
+      },
+      {
+        category: "Hair Salon",
+        business: "Hair Salon №2",
+        gps: "Paleto Bay",
+        area: "",
+        template: "Template 3",
+        kind: "Service",
+        text: "If your style is stuck in the friend zone, it is time to upgrade. Visit Hair Salon №2 in Paleto Bay and turn heads like never before!"
+      },
+
+      // JUICE SHOP
+      {
+        category: "Juice Shop",
+        business: "Juice Shop №13",
+        gps: "GPS №168",
+        area: "Chumash",
+        template: "Template 1",
+        kind: "Discount",
+        text: "City alert! Juice Shop №13 in Chumash is running a 50% discount all day. Power up now!"
+      },
+      {
+        category: "Juice Shop",
+        business: "Juice Shop №13",
+        gps: "GPS №168",
+        area: "Chumash",
+        template: "Template 2",
+        kind: "Discount",
+        text: "Cool off with fresh juices! 50% off today. Hurry before sold out. Juice Shop №13, GPS №168. Bulk orders call 10-00-670."
+      },
+      {
+        category: "Juice Shop",
+        business: "Juice Shop №13",
+        gps: "GPS №168",
+        area: "Chumash",
+        template: "Template 3",
+        kind: "Service",
+        text: "Power up before the fight. 20% and 10% juices available for events. Order now. Contact 10-00-670."
+      },
+      {
+        category: "Juice Shop",
+        business: "Juice Shop №13",
+        gps: "GPS №168",
+        area: "Chumash",
+        template: "Template 4",
+        kind: "Service",
+        text: "Fresh and tasty juices await you. All kinds of juices available in bulk order. Visit Juice Shop №13 (GPS №168). Call 10-00-670."
+      },
+      {
+        category: "Juice Shop",
+        business: "Juice Shop №13",
+        gps: "GPS №168",
+        area: "Chumash",
+        template: "Template 5",
+        kind: "Service",
+        text: "Juice service at your doorstep. All types available in bulk. Juice Shop №13, GPS №168. Call 10-00-670 to order now."
+      },
+
+      // LAW FIRM
+      {
+        category: "Law Firm",
+        business: "Alliance Associates",
+        gps: "",
+        area: "",
+        template: "Template 1",
+        kind: "Service",
+        text: "The best lawyers are back. Call Alliance Associates on 68-46-848 today."
+      },
+      {
+        category: "Law Firm",
+        business: "Alliance Associates",
+        gps: "",
+        area: "",
+        template: "Template 2",
+        kind: "Service",
+        text: "Robbing a bank? No you were not. Alliance Associates can help you. Call 68-46-848 today."
+      },
+      {
+        category: "Law Firm",
+        business: "Alliance Associates",
+        gps: "",
+        area: "",
+        template: "Template 3",
+        kind: "Service",
+        text: "Covered in blood? Caught with your pants down? Call Alliance Associates today on 68-46-848."
+      },
+      {
+        category: "Law Firm",
+        business: "Alliance Associates",
+        gps: "",
+        area: "",
+        template: "Template 4",
+        kind: "Service",
+        text: "Cops giving you a hard time? You need Alliance Associates. We help with your legal needs. Call 68-46-848."
+      },
+
+      // OFFICE (WORK)
+      {
+        category: "Work",
+        business: "Office 941",
+        gps: "Business Center",
+        area: "RaNell Inc.",
+        template: "Template 1",
+        kind: "Work",
+        text: "Discover the path to prosperity with RaNell Inc. Office 941 in the Business Center. Earn $64,800 daily for less than an hour of work."
+      },
+      {
+        category: "Work",
+        business: "Office 941",
+        gps: "Business Center",
+        area: "RaNell Inc.",
+        template: "Template 2",
+        kind: "Work",
+        text: "Join forces with RaNell Inc. Office 941 in the Business Center. Your gateway to earning millions in less than a month."
+      },
+      {
+        category: "Work",
+        business: "Office 941",
+        gps: "Business Center",
+        area: "RaNell Inc.",
+        template: "Template 3",
+        kind: "Work",
+        text: "Partake in weekly raffle excitement with RaNell Inc. Office 941 in the Business Center. Where everyone is a winner."
+      },
+      {
+        category: "Work",
+        business: "Office 941",
+        gps: "Business Center",
+        area: "RaNell Inc.",
+        template: "Template 4",
+        kind: "Work",
+        text: "RaNell Inc. Office 941. Where dreams transform into wealth. Join us at the Business Center for a future filled with cash."
+      },
+      {
+        category: "Work",
+        business: "Office 941",
+        gps: "Business Center",
+        area: "RaNell Inc.",
+        template: "Template 5",
+        kind: "Work",
+        text: "What is the word of the day? Cash. Join RaNell Inc. Office 941 in the Business Center to make a ton of money for less than an hour of work."
+      },
+
+      // OIL WELL (WORK)
+      {
+        category: "Work",
+        business: "Oil Well №9",
+        gps: "",
+        area: "",
+        template: "Template 1",
+        kind: "Work",
+        text: "Seeking premium oil? Visit Oil Well №9, produce the highest-grade oil."
+      },
+      {
+        category: "Work",
+        business: "Oil Well №9",
+        gps: "",
+        area: "",
+        template: "Template 2",
+        kind: "Work",
+        text: "Explore excellence at Oil Well №9. Start crafting the highest-grade oil."
+      },
+
+      // PARKING
+      {
+        category: "Parking",
+        business: "Parking №7",
+        gps: "GPS №57",
+        area: "",
+        template: "Template 1",
+        kind: "Service",
+        text: "Park at Parking №7 (GPS №57) for only $1,000. Cheaper than a ticket, a tow, or bad parallel parking skills."
+      },
+      {
+        category: "Parking",
+        business: "Parking №7",
+        gps: "GPS №57",
+        area: "",
+        template: "Template 2",
+        kind: "Service",
+        text: "Park at Parking №7 (GPS №57) for only $1,000. Spend less on parking, more on anything else."
+      },
+      {
+        category: "Parking",
+        business: "Parking №7",
+        gps: "GPS №57",
+        area: "",
+        template: "Template 3",
+        kind: "Service",
+        text: "Park at Parking №7 (GPS №57) for only $1,000. Affordable, convenient, stress free parking awaits."
+      },
+      {
+        category: "Parking",
+        business: "Parking №7",
+        gps: "GPS №57",
+        area: "",
+        template: "Template 4",
+        kind: "Service",
+        text: "Park at Parking №7 (GPS №57) for only $1,000. Cheaper than convincing your friend to pick you up."
+      },
+
+            // FARM (WORK)
+      {
+        category: "Work",
+        business: "Farm №1",
+        gps: "",
+        area: "",
+        template: "Template 1",
+        kind: "Work",
+        text: "Farm №1 needs skilled farmers! Earn top pay plus extra seeds every season. Make up to $50,000 per hour."
+      },
+      {
+        category: "Work",
+        business: "Farm №1",
+        gps: "",
+        area: "",
+        template: "Template 2",
+        kind: "Work",
+        text: "Farm №1 is offering the highest paying jobs with more seeds. We will supply all materials needed to become a world class farmer."
+      },
+      {
+        category: "Work",
+        business: "Farm №1",
+        gps: "",
+        area: "",
+        template: "Template 3",
+        kind: "Work",
+        text: "Calling all farmers. Work with Farm №1, where hard work means top pay and extra seeds each season."
+      },
+      {
+        category: "Work",
+        business: "Farm №1",
+        gps: "",
+        area: "",
+        template: "Template 4",
+        kind: "Work",
+        text: "Experienced truckers needed at Farm №1. Earn great pay delivering city cargo to our fields. Join us now."
+      },
+
+      {
+        category: "Work",
+        business: "Farm №2",
+        gps: "Paleto Bay",
+        area: "",
+        template: "Template 1",
+        kind: "Work",
+        text: "Tired of uneven beds. Farm faster and earn more seeds with symmetrical beds and flat land available only at Farm №2 near Paleto Bay."
+      },
+      {
+        category: "Work",
+        business: "Farm №2",
+        gps: "Paleto Bay",
+        area: "",
+        template: "Template 2",
+        kind: "Work",
+        text: "Farm №2 near Paleto Bay is best suited for your farming needs with world class equipment and water facilities to earn more seeds in less time."
+      },
+      {
+        category: "Work",
+        business: "Farm №2",
+        gps: "Paleto Bay",
+        area: "",
+        template: "Template 3",
+        kind: "Work",
+        text: "Farm №2 near Paleto Bay offers the best farming experience and chances to earn more seeds."
+      },
+
+      // JEWELRY STORE
+      {
+        category: "Jewelry Store",
+        business: "Jewelry Store",
+        gps: "",
+        area: "",
+        template: "Template 1",
+        kind: "Discount",
+        text: "The Jewelry Store is open again and offers 25% discount all day long. You deserve nothing but the best craftsmanship for your accessories."
+      },
+      {
+        category: "Jewelry Store",
+        business: "Jewelry Store",
+        gps: "",
+        area: "",
+        template: "Template 2",
+        kind: "Service",
+        text: "The high class craftsmanship you deserve is always available at the Jewelry Store with the best jewelry in town."
+      },
+      {
+        category: "Jewelry Store",
+        business: "Jewelry Store",
+        gps: "",
+        area: "",
+        template: "Template 3",
+        kind: "Service",
+        text: "The Jewelry Store awaits you with full stock and the lowest prices in the city. You deserve nothing but the best craftsmanship for your accessories."
+      },
+      {
+        category: "Jewelry Store",
+        business: "Jewelry Store",
+        gps: "",
+        area: "",
+        template: "Template 4",
+        kind: "Discount",
+        text: "The Jewelry Store awaits you with 50% discount on all items for today. You deserve nothing but the best craftsmanship for your accessories."
+      },
+      {
+        category: "Jewelry Store",
+        business: "Jewelry Store №44",
+        gps: "Rockford Hills",
+        area: "",
+        template: "Template 1",
+        kind: "Service",
+        text: "Shine bright with premium quality jewelry, always available at Jewelry Store №44 near Rockford Hills."
+      },
+      {
+        category: "Jewelry Store",
+        business: "Jewelry Store №44",
+        gps: "Rockford Hills",
+        area: "",
+        template: "Template 2",
+        kind: "Discount",
+        text: "Jewelry Store №44 near Rockford Hills offers the best jewelry and accessories at 10% discount all day long."
+      },
+      {
+        category: "Jewelry Store",
+        business: "Jewelry Store №44",
+        gps: "Rockford Hills",
+        area: "",
+        template: "Template 3",
+        kind: "Discount",
+        text: "The Jewelry Store №44 awaits you with 25% discount on all items for this hour."
+      },
+
+      // ORGANISATION
+      {
+        category: "Work",
+        business: "LSPD",
+        gps: "LSPD HQ",
+        area: "",
+        template: "Template 1",
+        kind: "Work",
+        text: "LSPD is recruiting now. Serve and protect the state with pride. Must have 5 yrs residency, gun license, and health insurance. Visit LSPD HQ today."
+      },
+      {
+        category: "Work",
+        business: "LSPD",
+        gps: "LSPD HQ",
+        area: "",
+        template: "Template 2",
+        kind: "Work",
+        text: "LSPD is now hiring. Join the force dedicated to protecting and serving our city. Visit LSPD HQ today and start your journey with pride."
+      }
+    ];
+
+    // =========================
+    // APP
+    // =========================
+    const state = {
+      category: "All",
+      kind: new Set(["Service","Discount","Work"]),
+      business: "All",
+      search: ""
+    };
+
+    const els = {
+      catList: document.getElementById('catList'),
+      kindChips: document.getElementById('kindChips'),
+      bizSelect: document.getElementById('bizSelect'),
+      search: document.getElementById('search'),
+      grid: document.getElementById('grid'),
+      stats: document.getElementById('stats'),
+      copyAll: document.getElementById('copyAll'),
+      reset: document.getElementById('reset'),
+      toast: document.getElementById('toast'),
+    };
+
+    function uniq(arr){
+      return Array.from(new Set(arr)).sort((a,b)=>a.localeCompare(b));
+    }
+
+    function toast(msg){
+      els.toast.textContent = msg;
+      els.toast.classList.add('show');
+      window.clearTimeout(toast._t);
+      toast._t = window.setTimeout(()=>els.toast.classList.remove('show'), 1100);
+    }
+
+    function kindClass(kind){
+      const k = (kind||'').toLowerCase();
+      if(k === 'discount') return 'kind-discount';
+      if(k === 'work') return 'kind-work';
+      return 'kind-service';
+    }
+
+    function buildSidebar(){
+      // Kinds
+      const kinds = ["Service","Discount","Work"];
+      els.kindChips.innerHTML = '';
+      for(const k of kinds){
+        const b = document.createElement('div');
+        b.className = 'chip';
+        b.textContent = k;
+        b.setAttribute('role','button');
+        b.setAttribute('tabindex','0');
+        b.setAttribute('aria-pressed', state.kind.has(k) ? 'true' : 'false');
+        b.addEventListener('click', ()=>toggleKind(k));
+        b.addEventListener('keydown', (e)=>{ if(e.key==='Enter' || e.key===' ') toggleKind(k); });
+        els.kindChips.appendChild(b);
+      }
+
+      // Businesses
+      const biz = uniq(DATA.map(x=>x.business));
+      els.bizSelect.innerHTML = '';
+      const optAll = document.createElement('option');
+      optAll.value = 'All';
+      optAll.textContent = 'All businesses';
+      els.bizSelect.appendChild(optAll);
+      for(const b of biz){
+        const opt = document.createElement('option');
+        opt.value = b;
+        opt.textContent = b;
+        els.bizSelect.appendChild(opt);
+      }
+
+      // Categories
+      const cats = uniq(DATA.map(x=>x.category));
+      const allCats = ['All', ...cats];
+      els.catList.innerHTML = '';
+      for(const c of allCats){
+        const btn = document.createElement('div');
+        btn.className = 'catbtn';
+        btn.setAttribute('role','button');
+        btn.setAttribute('tabindex','0');
+        btn.setAttribute('aria-current', state.category === c ? 'true' : 'false');
+        const left = document.createElement('span');
+        left.textContent = c;
+        const right = document.createElement('span');
+        right.className = 'badge';
+        const count = DATA.filter(x=> c==='All' ? true : x.category===c).length;
+        right.textContent = String(count);
+        btn.appendChild(left);
+        btn.appendChild(right);
+        btn.addEventListener('click', ()=>setCategory(c));
+        btn.addEventListener('keydown', (e)=>{ if(e.key==='Enter' || e.key===' ') setCategory(c); });
+        els.catList.appendChild(btn);
+      }
+    }
+
+    function setCategory(c){
+      state.category = c;
+      buildSidebar();
+      render();
+    }
+
+    function toggleKind(k){
+      if(state.kind.has(k)) state.kind.delete(k); else state.kind.add(k);
+      if(state.kind.size === 0){
+        state.kind.add(k);
+      }
+      buildSidebar();
+      render();
+    }
+
+    function matchesSearch(item, q){
+      if(!q) return true;
+      const hay = [
+        item.category,
+        item.business,
+        item.gps,
+        item.area,
+        item.template,
+        item.kind,
+        item.text
+      ].join(' ').toLowerCase();
+      return hay.includes(q.toLowerCase());
+    }
+
+    function filtered(){
+      return DATA.filter(x=>{
+        if(state.category !== 'All' && x.category !== state.category) return false;
+        if(state.business !== 'All' && x.business !== state.business) return false;
+        if(!state.kind.has(x.kind)) return false;
+        if(!matchesSearch(x, state.search)) return false;
+        return true;
+      });
+    }
+
+    function copyText(str){
+      return navigator.clipboard.writeText(str);
+    }
+
+    function buildCard(item){
+      const card = document.createElement('div');
+      card.className = 'card';
+
+      const meta = document.createElement('div');
+      meta.className = 'meta';
+
+      const p1 = document.createElement('div');
+      p1.className = 'pill';
+      p1.textContent = item.category;
+
+      const p2 = document.createElement('div');
+      p2.className = 'pill';
+      p2.textContent = item.business;
+
+      const p3 = document.createElement('div');
+      p3.className = 'pill';
+      p3.textContent = item.gps ? item.gps : 'No GPS';
+
+      const p4 = document.createElement('div');
+      p4.className = 'pill ' + kindClass(item.kind);
+      p4.textContent = item.kind;
+
+      meta.appendChild(p1);
+      meta.appendChild(p2);
+      meta.appendChild(p3);
+      meta.appendChild(p4);
+
+      const title = document.createElement('h3');
+      title.className = 'title';
+      title.textContent = item.template + (item.area ? ' | ' + item.area : '');
+
+      const text = document.createElement('p');
+      text.className = 'text';
+      text.textContent = item.text;
+
+      const actions = document.createElement('div');
+      actions.className = 'actions';
+
+      const btnCopy = document.createElement('button');
+      btnCopy.className = 'primary';
+      btnCopy.textContent = 'Copy';
+      btnCopy.addEventListener('click', async ()=>{
+        await copyText(item.text);
+        toast('Copied');
+      });
+
+      const btnCopyFull = document.createElement('button');
+      btnCopyFull.textContent = 'Copy with title';
+      btnCopyFull.addEventListener('click', async ()=>{
+        const header = `${item.business} ${item.template} (${item.kind})`;
+        const full = header + "\n" + item.text;
+        await copyText(full);
+        toast('Copied');
+      });
+
+      actions.appendChild(btnCopy);
+      actions.appendChild(btnCopyFull);
+
+      card.appendChild(meta);
+      card.appendChild(title);
+      card.appendChild(text);
+      card.appendChild(actions);
+
+      return card;
+    }
+
+    function render(){
+      const items = filtered();
+      els.grid.innerHTML = '';
+      for(const item of items){
+        els.grid.appendChild(buildCard(item));
+      }
+      const total = DATA.length;
+      els.stats.textContent = `${items.length} shown, ${total} total`;
+    }
+
+    function reset(){
+      state.category = 'All';
+      state.kind = new Set(["Service","Discount","Work"]);
+      state.business = 'All';
+      state.search = '';
+      els.search.value = '';
+      els.bizSelect.value = 'All';
+      buildSidebar();
+      render();
+    }
+
+    // Events
+    els.search.addEventListener('input', (e)=>{
+      state.search = e.target.value.trim();
+      render();
+    });
+
+    els.bizSelect.addEventListener('change', (e)=>{
+      state.business = e.target.value;
+      render();
+    });
+
+    els.copyAll.addEventListener('click', async ()=>{
+      const items = filtered();
+      const block = items.map(x=>x.text).join("\n\n");
+      await copyText(block);
+      toast('Copied visible');
+    });
+
+    els.reset.addEventListener('click', reset);
+
+    // Init
+    buildSidebar();
+    render();
+  </script>
+</body>
+</html>
